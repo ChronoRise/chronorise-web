@@ -13,6 +13,7 @@ import {
   Shield,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useNetwork } from "@/providers/network-provider";
 
 const NAV_ITEMS = [
   { label: "Dashboard",    href: "/dashboard",    icon: LayoutDashboard, color: "text-violet-400" },
@@ -25,6 +26,7 @@ const NAV_ITEMS = [
 
 export function Sidebar() {
   const pathname = usePathname();
+  const { label: networkLabel, isMainnet } = useNetwork();
 
   return (
     <aside className="relative flex h-screen w-[220px] shrink-0 flex-col border-r border-border/60 bg-card/80 backdrop-blur-xl">
@@ -42,8 +44,11 @@ export function Sidebar() {
           <span className="block text-[15px] font-bold tracking-tight text-gradient leading-none">
             ChronoRise
           </span>
-          <span className="block text-[9px] text-muted-foreground tracking-widest uppercase mt-0.5">
-            v1 · Testnet
+          <span className={cn(
+            "block text-[9px] tracking-widest uppercase mt-0.5",
+            isMainnet ? "text-amber-400/70" : "text-muted-foreground"
+          )}>
+            v1 · {networkLabel}
           </span>
         </div>
       </div>

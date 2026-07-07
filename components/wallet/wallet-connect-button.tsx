@@ -6,6 +6,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/providers/auth-provider";
+import { useNetwork } from "@/providers/network-provider";
 import { useWallet, WalletType, WalletModal } from "stellar-wallet-kit";
 import { useWalletAuth } from "@/hooks/use-wallet-auth";
 import { cn, shortenAddress } from "@/lib/utils";
@@ -13,6 +14,7 @@ import { toast } from "sonner";
 
 export function WalletConnectButton() {
   const { session, isConnected, disconnect } = useAuth();
+  const { explorerBase, label: networkLabel, isMainnet } = useNetwork();
   const wallet = useWallet();
   const { connectWallet, isLoading } = useWalletAuth();
   const [copied, setCopied] = useState(false);
@@ -112,8 +114,11 @@ export function WalletConnectButton() {
             {/* Network indicator */}
             <div className="px-4 py-1.5 border-b border-border/40 flex items-center gap-1.5 text-[10px] text-muted-foreground">
               <Zap className="h-2.5 w-2.5 text-violet-400" />
-              Stellar Testnet
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse ml-auto" />
+              Stellar {networkLabel}
+              <span className={cn(
+                "h-1.5 w-1.5 rounded-full animate-pulse ml-auto",
+                isMainnet ? "bg-amber-400" : "bg-emerald-400"
+              )} />
             </div>
 
             {/* Actions */}
@@ -127,7 +132,7 @@ export function WalletConnectButton() {
               </button>
 
               <a
-                href={`https://stellar.expert/explorer/testnet/account/${session!.wallet_address}`}
+                href={`${explorerBase}/account/${session!.wallet_address}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm hover:bg-secondary/70 transition-colors"
