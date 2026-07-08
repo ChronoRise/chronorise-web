@@ -228,8 +228,14 @@ export const governanceApi = {
 };
 
 // ─── Games ────────────────────────────────────────────────────────────────────
+// POST /games/register             → { game: Game, api_key: string }  (auth required)
+// GET  /games                      → Game[]  (auth required — returns owner's games only)
+// GET  /games/:id                  → Game    (auth required — owner only)
+// PUT  /games/:id                  → Game    (auth required — owner only)
+// POST /games/:id/api-key/rotate   → { api_key: string }  (auth required)
 
 export const gamesApi = {
+  /** Returns only the authenticated user's own games. Requires a valid JWT. */
   list: () => request<Game[]>("/games"),
   get: (id: string) => request<Game>(`/games/${id}`),
 
