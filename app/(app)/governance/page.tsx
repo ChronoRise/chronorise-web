@@ -147,7 +147,9 @@ export default function GovernancePage() {
                         <div className="flex-1">
                           <CardTitle className="text-sm leading-snug mb-1">{p.title}</CardTitle>
                           <p className="text-[11px] text-muted-foreground">
-                            Ends {new Date(p.voting_ends_at).toLocaleDateString("en-US", { month: "short", day: "numeric" })}
+                            {p.voting_ends_at
+                              ? `Ends ${new Date(p.voting_ends_at).toLocaleDateString("en-US", { month: "short", day: "numeric" })}`
+                              : "Voting window pending"}
                           </p>
                         </div>
                         <span className={cn("text-[10px] font-semibold px-2 py-0.5 rounded-full shrink-0 capitalize", STATUS_STYLES[p.status] ?? STATUS_STYLES.cancelled)}>
