@@ -146,7 +146,8 @@ export interface Proposal {
   votes_against: number;
   quorum_bps: number;
   approval_bps: number;
-  voting_ends_at: string;
+  /** ISO timestamp or null if the voting window has not been set yet. */
+  voting_ends_at: string | null;
   created_at: string;
   executed_at: string | null;
 }
